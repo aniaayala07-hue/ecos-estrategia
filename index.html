@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecos de Gracia — Estrategia definitiva</title>
+  <meta name="color-scheme" content="light only" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      background: #fff;
+      color: #2d1a22;
+      font-family: Georgia, serif;
+    }
+    #root { max-width: 760px; margin: 0 auto; }
+    button { font-family: inherit; }
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 32px; }
+    }
+  </style>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+
+const tabs = [
+  { id: "fundacion", label: "🌿 Fundación" },
+  { id: "pilares", label: "🌸 Pilares" },
+  { id: "ecosistema", label: "🏡 Ecosistema" },
+  { id: "ritmo", label: "📅 Ritmo semanal" },
+  { id: "comunidad", label: "🙏 Comunidad" },
+  { id: "contenido", label: "✍️ Banco de ideas" },
+  { id: "metas", label: "📊 Metas" },
+];
+
+export default function EcosStrategyFinal() {
+  const [active, setActive] = useState("fundacion");
+
+  return (
+    <div style={{ fontFamily: "Georgia, serif", maxWidth: 720, margin: "0 auto", padding: "1.5rem 1rem", color: "#2d1a22" }}>
+      {/* Header */}
+      <div style={{ marginBottom: "1.5rem", borderBottom: "2px solid #f9a8d4", paddingBottom: "1rem" }}>
+        <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "#b76e8a", textTransform: "uppercase", margin: "0 0 6px 0" }}>
+          Documento maestro · Versión definitiva
+        </p>
+        <h1 style={{ fontSize: 24, fontWeight: 700, margin: "0 0 6px 0", lineHeight: 1.25 }}>
+          Ecos de Gracia
+        </h1>
+        <p style={{ fontSize: 13.5, color: "#8a7078", margin: 0, lineHeight: 1.6 }}>
+          Estrategia integral de comunidad y contenido<br />
+          Por Ania · Acompañada por Gracie 🌸
+        </p>
+      </div>
+
+      {/* Tabs */}
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: "1.5rem", borderBottom: "1px solid #f3d0e0", paddingBottom: "0.75rem" }}>
+        {tabs.map(t => (
+          <button key={t.id} onClick={() => setActive(t.id)} style={{
+            fontSize: 12, fontWeight: 600, padding: "5px 12px", borderRadius: 20,
+            border: "1px solid", cursor: "pointer", transition: "all 0.15s",
+            background: active === t.id ? "#fce7f3" : "white",
+            borderColor: active === t.id ? "#f9a8d4" : "#f3d0e0",
+            color: active === t.id ? "#9d174d" : "#8a7078",
+          }}>{t.label}</button>
+        ))}
+      </div>
+
+      {/* FUNDACIÓN */}
+      {active === "fundacion" && (
+        <div>
+          <Section title="MISIÓN" accent="#9d174d" color="#fce7f3">
+            <Blockquote>
+              Ecos de Gracia existe para que cada mujer pueda tener una relación real, sana y sin culpa con Dios — exactamente como es, exactamente donde está.
+            </Blockquote>
+          </Section>
+
+          <Section title="VISIÓN — Lo que queremos ver en un año" accent="#9d174d" color="#fce7f3">
+            <Blockquote>
+              Una mujer que antes se sentía demasiado imperfecta para acercarse a Dios, hoy lo busca todos los días — no porque deba, sino porque quiere.
+            </Blockquote>
+          </Section>
+
+          <Section title="EL PROBLEMA QUE RESOLVEMOS" accent="#9d174d" color="#fce7f3">
+            <p style={p}>Muchas mujeres cargan mentiras religiosas que las alejan de Dios en lugar de acercarlas. Nuestro contenido las desmantela con ternura y con Biblia.</p>
+            <div style={{ background: "white", border: "1px solid #f3d0e0", borderRadius: 12, overflow: "hidden", marginTop: "0.75rem" }}>
+              {[
+                {
+                  mentira: "\"Debo ser perfecta para acercarme a Dios\"",
+                  verdad: "Dios te busca en tu imperfección, no después de ella",
+                  versiculos: [
+                    { ref: "Romanos 5:8", texto: "Mas Dios muestra su amor para con nosotros, en que siendo aún pecadores, Cristo murió por nosotros." },
+                    { ref: "Lucas 5:31-32", texto: "Los que están sanos no tienen necesidad de médico, sino los enfermos. No he venido a llamar a justos, sino a pecadores al arrepentimiento." },
+                  ],
+                },
+                {
+                  mentira: "\"Si no hago devocional de 1 hora, no soy suficiente\"",
+                  verdad: "La relación con Dios no se mide en minutos",
+                  versiculos: [
+                    { ref: "Mateo 6:7-8", texto: "Y orando, no uséis vanas repeticiones, como los gentiles, que piensan que por su palabrería serán oídos. Vuestro Padre sabe de qué cosas tenéis necesidad, antes que vosotros le pidáis." },
+                    { ref: "1 Tesalonicenses 5:17", texto: "Orad sin cesar." },
+                  ],
+                },
+                {
+                  mentira: "\"Dios se decepciona cuando fallo\"",
+                  verdad: "Dios no se sorprende de tu humanidad — la conoce",
+                  versiculos: [
+                    { ref: "Salmos 103:13-14", texto: "Como el padre se compadece de los hijos, se compadece Jehová de los que le temen. Porque él conoce nuestra condición; se acuerda de que somos polvo." },
+                    { ref: "Lamentaciones 3:22-23", texto: "Por la misericordia de Jehová no hemos sido consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana." },
+                  ],
+                },
+                {
+                  mentira: "\"No merezco acercarme a Dios\"",
+                  verdad: "No se trata de merecer. Se trata de gracia",
+                  versiculos: [
+                    { ref: "Efesios 2:8-9", texto: "Porque por gracia sois salvos por medio de la fe; y esto no de vosotros, pues es don de Dios; no por obras, para que nadie se gloríe." },
+                    { ref: "Hebreos 4:16", texto: "Acerquémonos, pues, confiadamente al trono de la gracia, para alcanzar misericordia y hallar gracia para el oportuno socorro." },
+                  ],
+                },
+                {
+                  mentira: "\"Tengo que llegar arreglada ante Dios\"",
+                  verdad: "Él te recibe exactamente como llegas hoy",
+                  versiculos: [
+                    { ref: "Mateo 11:28", texto: "Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar." },
+                    { ref: "Juan 6:37", texto: "Todo lo que el Padre me da, vendrá a mí; y al que a mí viene, no le echo fuera." },
+                  ],
+                },
+              ].map((row, i) => (
+                <BibleRow key={i} row={row} isLast={i === 4} />
+              ))}
+            </div>
+            <Note>Cada verdad está respaldada con dos versículos para que tengas opciones al crear contenido. Estos son los <em>cimientos teológicos</em> de Ecos de Gracia — vuelve aquí cuando alguien cuestione si lo que enseñas es bíblico. Lo es. 🌿</Note>
+          </Section>
+
+          <Section title="NUESTRA VOZ" accent="#9d174d" color="#fce7f3">
+            <p style={p}>Ecos de Gracia no habla desde arriba. Habla desde el camino — todavía caminando, todavía aprendiendo, todavía siendo sostenida por Su gracia.</p>
+            <p style={p}>Tres frases que capturan nuestra voz y aparecen consistentemente en todas las plataformas:</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: "0.5rem" }}>
+              {[
+                "\"No tengo todas las respuestas — pero la Biblia me ha dado más de las que esperaba.\"",
+                "\"Aprendamos juntas.\"",
+                "\"Sin pretender que ya lo tenemos resuelto.\"",
+              ].map((frase, i) => (
+                <div key={i} style={{ background: "white", border: "1px solid #f9a8d4", borderRadius: 10, padding: "0.65rem 0.9rem", fontSize: 13.5, color: "#4a2535", fontStyle: "italic", lineHeight: 1.6 }}>
+                  {frase}
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          <Note>Cada decisión de contenido, dinámica y comunidad debe pasar por una prueba simple: <em>¿Esto ayuda a una mujer a tener una relación más sana, real y sin culpa con Dios?</em> Si la respuesta es sí, va. Si no, fuera. 🌿</Note>
+        </div>
+      )}
+
+      {/* PILARES */}
+      {active === "pilares" && (
+        <div>
+          <Section title="Los 3 pilares de contenido" accent="#5b21b6" color="#ede9fe">
+            <p style={p}>Todo lo que publicas — sin excepción — entra en uno de estos tres pilares. Si una idea no cabe, probablemente no es para Ecos de Gracia.</p>
+          </Section>
+
+          <PilarCard
+            num="01" emoji="🌿" nombre="Desmantelar" color="#fce7f3" accent="#9d174d"
+            tagline="Eso que te enseñaron sobre Dios quizás no es toda la verdad."
+            descripcion="Carruseles que corrigen mentiras religiosas con fundamento bíblico. Sin atacar. Con ternura y evidencia. Este es el pilar más distintivo de Ecos de Gracia."
+            formatos={["Carrusel educativo (5-7 slides)", "Tarjeta con cita potente", "Reel de hook directo (texto + fondo)"]}
+            cuando="1-2 veces por semana — es nuestro contenido más viral y diferenciador"
+          />
+
+          <PilarCard
+            num="02" emoji="🌸" nombre="Acercar" color="#ede9fe" accent="#5b21b6"
+            tagline="La Biblia es más accesible y más personal de lo que crees."
+            descripcion="Contenido que enseña a leer la Palabra sin que se sienta obligación — sino descubrimiento. Hace bíblico lo que parece complicado."
+            formatos={["Carrusel educativo (cómo leer X libro, géneros, contexto)", "Tarjeta de versículo + contexto", "Series temáticas (libro completo, pasaje largo)"]}
+            cuando="1-2 veces por semana — construye autoridad y profundidad"
+          />
+
+          <PilarCard
+            num="03" emoji="🤍" nombre="Acompañar" color="#d1fae5" accent="#065f46"
+            tagline="No estás sola en esto."
+            descripcion="Contenido devocional + comunidad activa. El espacio donde la teoría se vuelve vida real. Aquí vive el corazón emocional de la cuenta."
+            formatos={["Carruseles 'para la que...' (devocional)", "Reels con texto en movimiento", "Dinámicas en grupo de FB y chat de oración"]}
+            cuando="1-2 veces por semana en Instagram + actividad continua en comunidad"
+          />
+
+          <Note>Distribución ideal por semana: 1-2 piezas de cada pilar = 3-4 publicaciones de feed por semana. Sostenible y balanceado. 🌿</Note>
+        </div>
+      )}
+
+      {/* ECOSISTEMA */}
+      {active === "ecosistema" && (
+        <div>
+          <Section title="El flujo del ecosistema" accent="#5b21b6" color="#ede9fe">
+            <div style={{ background: "white", border: "1px solid #f3d0e0", borderRadius: 12, padding: "1rem", marginBottom: "0.85rem", textAlign: "center" }}>
+              <p style={{ fontSize: 13, fontWeight: 600, color: "#4a2535", margin: 0, lineHeight: 2 }}>
+                <span style={{ background: "#fce7f3", padding: "3px 10px", borderRadius: 20, color: "#9d174d" }}>Instagram</span>
+                <span style={{ color: "#b89fa8", margin: "0 6px" }}>→</span>
+                <span style={{ background: "#ede9fe", padding: "3px 10px", borderRadius: 20, color: "#5b21b6" }}>Página FB (repost)</span>
+                <br />
+                <span style={{ color: "#b89fa8" }}>↓</span>
+                <br />
+                <span style={{ background: "#d1fae5", padding: "3px 10px", borderRadius: 20, color: "#065f46" }}>Grupo FB</span>
+                <span style={{ color: "#b89fa8", margin: "0 6px" }}>·</span>
+                <span style={{ background: "#fef3c7", padding: "3px 10px", borderRadius: 20, color: "#92400e" }}>WhatsApp</span>
+                <span style={{ color: "#b89fa8", margin: "0 6px" }}>·</span>
+                <span style={{ background: "#e0f2fe", padding: "3px 10px", borderRadius: 20, color: "#075985" }}>Chat oración</span>
+              </p>
+            </div>
+            <p style={p}>Instagram atrae · WhatsApp fideliza · Grupo conecta · Chat transforma. Cada plataforma alimenta a la siguiente.</p>
+          </Section>
+
+          <PlatCard emoji="📸" name="Instagram" role="La vitrina — atrae y presenta" color="#fce7f3" accent="#9d174d"
+            desc="Es donde la mayoría llega por primera vez. Su función es cautivar, enseñar y redirigir hacia la comunidad."
+            acciones={["Carruseles de los 3 pilares (3-4 por semana)", "Reels con texto en movimiento (1-2 por semana)", "Stories diarias — presencia sin presión de feed", "Bio con CTA al Linktree", "CTA al final de cada post: 'Únete a la comunidad'"]}
+            frecuencia="3-4 piezas en feed/semana · Stories diarias" />
+
+          <PlatCard emoji="💬" name="Threads" role="La conversación — profundidad y cercanía" color="#ede9fe" accent="#5b21b6"
+            desc="Plataforma de texto. Ideal para reflexiones cortas, preguntas, proceso creativo. Humaniza la cuenta sin mostrar el rostro."
+            acciones={["Una idea fuerte al día (puede ser breve)", "Preguntas honestas: '¿Cómo estás hoy, de verdad?'", "Fragmentos de lo que estás estudiando o preparando", "Frases de tus propios carruseles, reescritas"]}
+            frecuencia="1 post diario · muy bajo esfuerzo" />
+
+          <PlatCard emoji="📱" name="Página de Facebook" role="Distribución — repost de Instagram" color="#ede9fe" accent="#5b21b6"
+            desc="No requiere creación de contenido propio. Solo repostea automáticamente lo de Instagram para llegar a quienes están en FB."
+            acciones={["Repost automático desde Instagram", "Bio actualizada con voz coherente", "No requiere actividad diaria"]}
+            frecuencia="Automatizada · 0 esfuerzo extra" />
+
+          <PlatCard emoji="👥" name="Grupo de Facebook · Crecer Juntas" role="El salón — comunidad activa" color="#d1fae5" accent="#065f46"
+            desc="Aquí vive la comunidad. Las dinámicas semanales son el alma del grupo. Se siente diferente a Instagram porque es para participar, no solo ver."
+            acciones={["Dinámica semanal fija (ver pestaña Comunidad)", "Preguntas de reflexión cada semana", "Espacio para peticiones de oración", "Celebraciones: testimonios, respuestas a oración", "Reglas claras + post de bienvenida fijo"]}
+            frecuencia="Actividad diaria leve · 3 dinámicas formales por semana" />
+
+          <PlatCard emoji="📲" name="Canal de WhatsApp" role="El toque diario — íntimo y breve" color="#fef3c7" accent="#92400e"
+            desc="Llega directo a la pantalla principal. Solo tú publicas. Máximo impacto con mínimas palabras."
+            acciones={["Versículo del día con 1-3 líneas de reflexión", "Recordatorio de dinámica del grupo cuando aplique", "Anuncio de nuevo contenido en Instagram", "Oración breve los lunes o viernes"]}
+            frecuencia="1 mensaje diario · máximo 3 líneas" />
+
+          <PlatCard emoji="🙏" name="Chat de Oración (Instagram)" role="El corazón — intimidad y cuidado" color="#e0f2fe" accent="#075985"
+            desc="El espacio más sagrado del ecosistema. Aquí no hay audiencia — hay hermanas. Requiere estructura para no morir."
+            acciones={["Lunes: lanzamiento de peticiones semanales", "Miércoles: versículo ancla de la semana", "Viernes: cadena de oración", "Domingo: cierre con testimonios y gratitud"]}
+            frecuencia="Estructura semanal fija · no improvisado" />
+        </div>
+      )}
+
+      {/* RITMO */}
+      {active === "ritmo" && (
+        <div>
+          <Section title="La gran liberación" accent="#065f46" color="#d1fae5">
+            <Blockquote>
+              No necesitas publicar diario en el feed para estar presente diario. Una historia, un mensaje en WhatsApp, un hola en el grupo — eso también es presencia.
+            </Blockquote>
+            <p style={p}>Este ritmo está diseñado para sostenibilidad a largo plazo. Total: 3-4 piezas de feed por semana + 15-20 min de presencia diaria.</p>
+          </Section>
+
+          <div style={{ background: "white", border: "1px solid #f3d0e0", borderRadius: 14, overflow: "hidden", marginBottom: "1rem" }}>
+            {[
+              { dia: "Lunes", emoji: "🌅", foco: "Arranque de semana", acciones: ["WhatsApp: versículo + oración de inicio", "Chat de oración: lanzar peticiones semanales", "Stories: '¿Cómo empiezas esta semana?'", "Threads: reflexión de lunes (corta, honesta)"] },
+              { dia: "Martes", emoji: "🌿", foco: "DESMANTELAR (Pilar 1)", acciones: ["Instagram: carrusel que desmonta una mentira religiosa", "WhatsApp: mini anuncio del carrusel", "Grupo FB: pregunta relacionada al tema"] },
+              { dia: "Miércoles", emoji: "💬", foco: "Conexión y comunidad", acciones: ["Grupo FB: pregunta de profundidad bíblica", "Chat de oración: versículo ancla de la semana", "Stories: encuesta o pregunta interactiva", "Threads: pregunta conversacional"] },
+              { dia: "Jueves", emoji: "🌸", foco: "ACERCAR (Pilar 2)", acciones: ["Instagram: carrusel educativo bíblico", "WhatsApp: fragmento + versículo", "Grupo FB: invitación a ir más profundo en el tema"] },
+              { dia: "Viernes", emoji: "🤍", foco: "ACOMPAÑAR (Pilar 3)", acciones: ["Instagram: Reel devocional o carrusel 'para la que...'", "Threads: reflexión de fin de semana", "Chat de oración: cadena de oración", "Grupo FB: testimonios o gratitud de la semana"] },
+              { dia: "Sábado", emoji: "🕊️", foco: "Ligero / Descanso creativo", acciones: ["Stories: algo personal o nada", "WhatsApp: versículo solo (sin reflexión larga)", "Opcional: contenido reprogramado"] },
+              { dia: "Domingo", emoji: "🙏", foco: "Comunidad y cierre espiritual", acciones: ["Chat de oración: '¿Cómo respondió Dios esta semana?'", "Grupo FB: espacio de gratitud", "WhatsApp: bendición breve", "Instagram: nada o solo Story"] },
+            ].map((d, i) => (
+              <DayRow key={i} {...d} isLast={i === 6} />
+            ))}
+          </div>
+
+          <Section title="Lo que sí es diario (y no cansa)" accent="#065f46" color="#d1fae5">
+            <p style={p}>Tres mini-acciones que mantienen vivo todo el ecosistema sin agotarte:</p>
+            <ul style={{ margin: "0.5rem 0 0 0", paddingLeft: "1.25rem" }}>
+              {[
+                "WhatsApp: 1 mensaje (versículo + 1-2 líneas) — 5 min",
+                "Instagram Stories: una pregunta, un pensamiento, tu día — 3 min",
+                "Grupo FB o Chat: responder o animar a alguien — 5 min",
+              ].map((item, i) => (
+                <li key={i} style={{ fontSize: 13.5, color: "#4a2535", lineHeight: 1.7, marginBottom: 4 }}>{item}</li>
+              ))}
+            </ul>
+          </Section>
+
+          <Note>Recordatorio importante: si un día no subes contenido, no estás en el limbo. Estás en raíz. La presencia auténtica vale más que la presencia obligada. 🌿</Note>
+        </div>
+      )}
+
+      {/* COMUNIDAD */}
+      {active === "comunidad" && (
+        <div>
+          <Section title="Crecer Juntas — El grupo de Facebook" accent="#065f46" color="#d1fae5">
+            <p style={p}>El grupo necesita estructura para sentirse vivo. Tres dinámicas semanales fijas + actividad diaria leve.</p>
+          </Section>
+
+          <DinamicaCard dia="Lunes" color="#d1fae5" accent="#065f46"
+            titulo="🌱 Esta semana quiero..."
+            descripcion="Post fijo cada lunes: 'Esta semana yo quiero crecer en ___. ¿Y tú? Completa la frase.' Genera participación fácil, bajo costo emocional, y te dice qué temas importan a tu comunidad." />
+
+          <DinamicaCard dia="Miércoles" color="#d1fae5" accent="#065f46"
+            titulo="📖 Pregunta de la semana"
+            descripcion="Relacionada al carrusel del martes (Desmantelar). Texto largo, espacio para vulnerabilidad. Aquí es donde el contenido se convierte en conversación." />
+
+          <DinamicaCard dia="Viernes" color="#d1fae5" accent="#065f46"
+            titulo="🌸 Cuéntanos algo bueno"
+            descripcion="'¿Qué cosa buena puedes celebrar esta semana? No tiene que ser grande. Dios está en los detalles.' Esto cambia el tono del grupo y lo convierte en un lugar de esperanza." />
+
+          <DinamicaCard dia="Mensual" color="#d1fae5" accent="#065f46"
+            titulo="📚 Leemos juntas"
+            descripcion="Una vez al mes propones leer juntas un libro de la Biblia. Ejemplo: 'Este mes leemos Juan juntas — un capítulo por día.' Refuerza el contenido del Pilar 2 (Acercar) y crea hábito bíblico real." />
+
+          <Section title="Chat de Oración (Instagram)" accent="#075985" color="#e0f2fe">
+            <p style={p}>El espacio más íntimo. Estructura semanal estricta para que no muera.</p>
+          </Section>
+
+          <DinamicaCard dia="Lunes" color="#e0f2fe" accent="#075985"
+            titulo="🌅 Nueva semana, nueva oración"
+            descripcion={`'Amiga, ¿qué cargas esta semana? Comparte aquí tu petición más honesta. Esta semana oramos juntas por cada una.' Cada miembro responde con su petición. Tú oras por todas al final del día.`} />
+
+          <DinamicaCard dia="Miércoles" color="#e0f2fe" accent="#075985"
+            titulo="📖 Esto me está hablando"
+            descripcion="Compartes un versículo breve con 1-2 líneas de lo que te está diciendo a ti personalmente. Invitas a que quien quiera comparta. Sin presión." />
+
+          <DinamicaCard dia="Viernes" color="#e0f2fe" accent="#075985"
+            titulo="🙏 Cadena de oración"
+            descripcion="'Hoy hacemos cadena: cada quien ora por la persona que publicó arriba de ella. Una oración breve, desde el corazón. Empiezo yo.' Tú oras por la última en publicar. Fluye solo." />
+
+          <DinamicaCard dia="Domingo" color="#e0f2fe" accent="#075985"
+            titulo="✨ ¿Cómo respondió Dios?"
+            descripcion="'¿Algo de lo que pediste el lunes recibió respuesta esta semana? Cuéntanos — un testimonio pequeño es combustible para la fe de todas.'" />
+
+          <Note>Las dinámicas siempre terminan con una pregunta abierta, no con una declaración. La declaración cierra. La pregunta abre. 🌿</Note>
+        </div>
+      )}
+
+      {/* CONTENIDO */}
+      {active === "contenido" && (
+        <div>
+          <Section title="Banco de ideas por pilar" accent="#9d174d" color="#fce7f3">
+            <p style={p}>Estas ideas están listas para desarrollarse. Cada vez que necesites contenido, vuelve aquí — y tendrás meses de material.</p>
+          </Section>
+
+          <Pillar emoji="🌿" name="DESMANTELAR" color="#fce7f3" accent="#9d174d" tag="Pilar 1"
+            ideas={[
+              { tag: "🔥 Serie de lanzamiento", texto: 'Serie "FALSO" — un carrusel por cada mentira religiosa, con la mentira en grande en portada y la verdad bíblica desarrollada' },
+              { texto: '"5 cosas que quizás te enseñaron sobre Dios que no están en la Biblia"' },
+              { texto: '"Dios no está llevando un marcador de tus fallas" — Lamentaciones 3:22-23' },
+              { texto: '"El devocional perfecto no existe — y eso es bueno"' },
+              { texto: '"¿Qué significa realmente arrepentirse? No es lo que te dijeron"' },
+              { texto: '"Acercarte a Dios cuando fallaste no es hipocresía — es exactamente para eso que vino Jesús"' },
+              { texto: '"Nueva criatura no significa que ya no sientes" — 2 Corintios 5:17' },
+              { texto: '"La culpa dice que hiciste algo malo. La vergüenza dice que tú eres lo malo. La Biblia distingue"' },
+            ]} />
+
+          <Pillar emoji="🌸" name="ACERCAR" color="#ede9fe" accent="#5b21b6" tag="Pilar 2"
+            ideas={[
+              { tag: "✓ Listo para publicar", texto: '"Si nunca has leído la Biblia, empieza por aquí. Juan escribió para ti."' },
+              { texto: 'Serie "La Biblia no se lee toda igual" — géneros literarios en lenguaje sencillo' },
+              { texto: '"Qué hacer cuando lees la Biblia y no sientes nada"' },
+              { texto: '"3 formas de leer un versículo que cambian todo" — observar, interpretar, aplicar' },
+              { texto: '"Lo que el Salmo 23 realmente dice sobre los valles oscuros"' },
+              { texto: 'Tarjetas de versículos con contexto histórico (no solo el versículo, sino qué estaba pasando cuando se escribió)' },
+              { texto: '"Cómo orar cuando no sabes qué decir" — Romanos 8:26' },
+              { texto: '"El lamento bíblico: 1 de cada 3 Salmos comienza con una queja"' },
+            ]} />
+
+          <Pillar emoji="🤍" name="ACOMPAÑAR" color="#d1fae5" accent="#065f46" tag="Pilar 3"
+            ideas={[
+              { tag: "💝 Serie de alto engagement", texto: 'Serie "Para la que..." — un carrusel por cada estado: lleva días sin leer la Biblia, ora pero siente que nadie escucha, ama a Dios pero está agotada' },
+              { texto: '"Hoy no tienes que tenerlo todo resuelto" — frase simple, fondo floral, espacio en blanco' },
+              { texto: 'Serie "Dios te encuentra aquí" — un carrusel por estado emocional: ansiosa, triste, enojada, perdida, sola' },
+              { texto: '"Lo que hace Dios cuando tú no puedes más" — Isaías 40:28-31' },
+              { texto: '"El descanso no es pereza — es confianza" (Sabbat como acto de fe)' },
+              { texto: 'Reel: "Para la mujer que cree que Dios está cansado de ella"' },
+            ]} />
+
+          <Section title="Sobre la cuenta faceless" accent="#9d174d" color="#fce7f3">
+            <p style={p}>Funciona perfectamente para tu nicho. Tu fortaleza son las palabras, no la imagen. Tres claves para que los videos con texto en movimiento funcionen:</p>
+            <ul style={{ margin: "0.5rem 0 0 0", paddingLeft: "1.25rem" }}>
+              {[
+                "Texto: lo primero en pantalla debe parar el scroll. Aplica las estructuras de hooks que ya tienes",
+                "Fondo: que respire. Naturaleza suave, flores, acuarela. Nada que compita con el texto",
+                "Música: instrumental sin letra. Hace el 40% del trabajo emocional",
+              ].map((item, i) => (
+                <li key={i} style={{ fontSize: 13.5, color: "#4a2535", lineHeight: 1.7, marginBottom: 4 }}>{item}</li>
+              ))}
+            </ul>
+            <Note>Cuando estés lista, considera grabar tu voz para los reels (sin mostrar tu cara). La voz humaniza profundamente y crea conexión más rápida que cualquier carrusel. Sin prisa. 🌿</Note>
+          </Section>
+        </div>
+      )}
+
+      {/* METAS */}
+      {active === "metas" && (
+        <div>
+          <Section title="Hoja de ruta por temporadas" accent="#047857" color="#d1fae5">
+            <p style={p}>No todo se construye al mismo tiempo. Estas son las temporadas — cada una con su enfoque claro.</p>
+          </Section>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "0.75rem", marginBottom: "1rem" }}>
+            {[
+              { label: "Meses 1-2", title: "Cimientos", color: "#fce7f3", accent: "#9d174d",
+                metas: [
+                  "Implementar bios coherentes en todas las plataformas ✓",
+                  "Lanzar la serie 'FALSO' como contenido distintivo",
+                  "Publicar 3-4 veces por semana siguiendo los 3 pilares",
+                  "Estructura semanal activa en Grupo FB y Chat de oración",
+                  "Canal WhatsApp con mensaje diario sostenido",
+                  "Meta: 50-100 miembros activos en Crecer Juntas",
+                ] },
+              { label: "Meses 3-4", title: "Raíces", color: "#ede9fe", accent: "#5b21b6",
+                metas: [
+                  "Primera lectura bíblica comunitaria mensual",
+                  "Documentar 3-5 testimonios reales en el grupo",
+                  "Serie larga de carruseles sobre un libro completo (Juan)",
+                  "Crecer Crecer Juntas a 200+ miembros",
+                  "Considerar grabar primer reel con voz (sin rostro)",
+                ] },
+              { label: "Meses 5-6", title: "Fruto", color: "#d1fae5", accent: "#065f46",
+                metas: [
+                  "Evaluar demanda de algo más profundo (estudio bíblico, recurso descargable)",
+                  "Documentar la historia de Ecos de Gracia para post de aniversario",
+                  "Comunidad autosustentada: miembros que se cuidan entre sí",
+                  "Identificar qué contenido funcionó mejor y multiplicar en eso",
+                ] },
+              { label: "Largo plazo", title: "Legado", color: "#fef3c7", accent: "#92400e",
+                metas: [
+                  "Ecos de Gracia reconocida como referente bíblico confiable en español",
+                  "Comunidad donde mujeres llevan a otras mujeres",
+                  "Posible recurso descargable propio (guía, devocional PDF, mini-curso)",
+                  "Considerar mostrar el rostro si Dios lo dirige",
+                ] },
+            ].map((fase, i) => (
+              <div key={i} style={{ background: fase.color, border: `1px solid ${fase.accent}30`, borderRadius: 12, padding: "0.85rem 1rem" }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
+                  <p style={{ fontSize: 10, fontWeight: 700, color: fase.accent, textTransform: "uppercase", letterSpacing: "0.05em", margin: 0 }}>{fase.label}</p>
+                  <p style={{ fontSize: 16, fontWeight: 700, color: "#2d1a22", margin: 0 }}>{fase.title}</p>
+                </div>
+                {fase.metas.map((m, mi) => (
+                  <div key={mi} style={{ display: "flex", gap: 8, marginBottom: 4 }}>
+                    <span style={{ color: fase.accent, flexShrink: 0, marginTop: 2, fontSize: 12 }}>◦</span>
+                    <p style={{ fontSize: 13, color: "#4a2535", margin: 0, lineHeight: 1.55 }}>{m}</p>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <Section title="Cómo medir lo que importa" accent="#047857" color="#d1fae5">
+            <p style={p}>Los números del algoritmo son indicadores de visibilidad. Los números de comunidad son indicadores de transformación. Mide ambos, pero los segundos pesan más.</p>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: "0.75rem" }}>
+              <div style={{ background: "white", border: "1px solid #f3d0e0", borderRadius: 10, padding: "0.7rem 0.85rem" }}>
+                <p style={{ fontSize: 11, fontWeight: 700, color: "#b76e8a", textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 6px 0" }}>Visibilidad</p>
+                <ul style={{ margin: 0, paddingLeft: "1.1rem", fontSize: 12, color: "#4a2535", lineHeight: 1.6 }}>
+                  <li>Alcance de carruseles</li>
+                  <li>Veces guardado</li>
+                  <li>Veces compartido</li>
+                  <li>Crecimiento de seguidores</li>
+                </ul>
+              </div>
+              <div style={{ background: "white", border: "1px solid #d1fae5", borderRadius: 10, padding: "0.7rem 0.85rem" }}>
+                <p style={{ fontSize: 11, fontWeight: 700, color: "#065f46", textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 6px 0" }}>Transformación</p>
+                <ul style={{ margin: 0, paddingLeft: "1.1rem", fontSize: 12, color: "#4a2535", lineHeight: 1.6 }}>
+                  <li>Miembros activos en Crecer Juntas</li>
+                  <li>Participación en dinámicas</li>
+                  <li>Testimonios compartidos</li>
+                  <li>DMs con historias personales</li>
+                </ul>
+              </div>
+            </div>
+          </Section>
+
+          <Section title="La palabra de orden" accent="#047857" color="#d1fae5">
+            <Blockquote>
+              No necesitas más plataformas. Necesitas más profundidad en las que ya tienes.
+            </Blockquote>
+            <p style={p}>Tienes todo el ecosistema. Lo que viene ahora es darle ritmo, alma y constancia. Un paso a la vez. De Su mano.</p>
+          </Section>
+
+          <div style={{ background: "#fff8fb", border: "2px solid #f9a8d4", borderRadius: 14, padding: "1rem 1.2rem", marginTop: "1.25rem", textAlign: "center" }}>
+            <p style={{ fontSize: 11, fontWeight: 700, color: "#9d174d", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px 0" }}>Versículo guía</p>
+            <p style={{ fontSize: 14, color: "#4a2535", fontStyle: "italic", lineHeight: 1.7, margin: "0 0 6px 0" }}>
+              "Pon en manos del Señor todo lo que haces, y tus planes se cumplirán."
+            </p>
+            <p style={{ fontSize: 12, color: "#b76e8a", margin: 0 }}>Proverbios 16:3 (NVI)</p>
+          </div>
+
+          <Note>Este plan es tuyo, Ania. Los resultados son de Él. Ve con paz. 🤍</Note>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const p = { fontSize: 13.5, color: "#4a2535", lineHeight: 1.7, margin: "0 0 0.65rem 0" };
+
+function BibleRow({ row, isLast }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ borderBottom: isLast ? "none" : "1px solid #f3d0e0" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+        <div style={{ padding: "0.7rem 0.85rem", fontSize: 12.5, color: "#9d174d", borderRight: "1px solid #f3d0e0", lineHeight: 1.5 }}>
+          <strong style={{ display: "block", fontSize: 10, color: "#b89fa8", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 4 }}>La mentira</strong>
+          {row.mentira}
+        </div>
+        <div style={{ padding: "0.7rem 0.85rem", fontSize: 12.5, color: "#065f46", lineHeight: 1.5 }}>
+          <strong style={{ display: "block", fontSize: 10, color: "#b89fa8", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 4 }}>La verdad</strong>
+          {row.verdad}
+        </div>
+      </div>
+      <div onClick={() => setOpen(!open)} style={{ background: open ? "#f0fdf4" : "#fafdfb", padding: "0.5rem 0.85rem", cursor: "pointer", borderTop: "1px dashed #d1fae5", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <p style={{ fontSize: 11, color: "#065f46", margin: 0, fontWeight: 600 }}>📖 {open ? "Ocultar fundamento bíblico" : "Ver fundamento bíblico"}</p>
+        <span style={{ fontSize: 10, color: "#065f46" }}>{open ? "▲" : "▼"}</span>
+      </div>
+      {open && (
+        <div style={{ background: "#f0fdf4", padding: "0.6rem 0.85rem 0.8rem 0.85rem" }}>
+          {row.versiculos.map((v, i) => (
+            <div key={i} style={{ marginBottom: i === row.versiculos.length - 1 ? 0 : 8, paddingLeft: 8, borderLeft: "2px solid #6ee7b7" }}>
+              <p style={{ fontSize: 11, fontWeight: 700, color: "#065f46", margin: "0 0 2px 8px", textTransform: "uppercase", letterSpacing: "0.04em" }}>{v.ref}</p>
+              <p style={{ fontSize: 12, color: "#4a2535", margin: "0 0 0 8px", lineHeight: 1.6, fontStyle: "italic" }}>"{v.texto}"</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Section({ title, children, accent, color }) {
+  return (
+    <div style={{ marginBottom: "1.25rem" }}>
+      <h2 style={{ fontSize: 15, fontWeight: 700, color: "#2d1a22", margin: "0 0 0.75rem 0", paddingBottom: "0.4rem", borderBottom: `2px solid ${accent}30` }}>{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+function Blockquote({ children }) {
+  return (
+    <div style={{ borderLeft: "3px solid #f9a8d4", paddingLeft: "0.9rem", margin: "0.75rem 0", background: "#fff8fb", padding: "0.65rem 0.9rem", borderRadius: "0 8px 8px 0" }}>
+      <p style={{ fontSize: 14, fontStyle: "italic", color: "#4a2535", lineHeight: 1.7, margin: 0 }}>{children}</p>
+    </div>
+  );
+}
+
+function Note({ children }) {
+  return (
+    <div style={{ background: "#fff8fb", border: "1px solid #f9a8d4", borderRadius: 12, padding: "0.75rem 1rem", marginTop: "1rem" }}>
+      <p style={{ fontSize: 13, color: "#4a2535", lineHeight: 1.65, margin: 0 }}>{children}</p>
+    </div>
+  );
+}
+
+function PilarCard({ num, emoji, nombre, tagline, descripcion, formatos, cuando, color, accent }) {
+  return (
+    <div style={{ background: color, border: `1px solid ${accent}30`, borderRadius: 14, padding: "1rem 1.1rem", marginBottom: "0.85rem" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+        <span style={{ fontSize: 11, fontWeight: 700, color: accent, background: "white", borderRadius: 20, padding: "2px 9px" }}>Pilar {num}</span>
+        <span style={{ fontSize: 18 }}>{emoji}</span>
+        <p style={{ fontSize: 16, fontWeight: 700, color: "#2d1a22", margin: 0 }}>{nombre}</p>
+      </div>
+      <p style={{ fontSize: 13, color: accent, fontStyle: "italic", margin: "0 0 8px 0", fontWeight: 600 }}>"{tagline}"</p>
+      <p style={{ fontSize: 13, color: "#4a2535", margin: "0 0 10px 0", lineHeight: 1.6 }}>{descripcion}</p>
+      <div style={{ background: "white", borderRadius: 8, padding: "0.55rem 0.75rem", marginBottom: 6 }}>
+        <p style={{ fontSize: 10, fontWeight: 700, color: accent, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 4px 0" }}>Formatos</p>
+        {formatos.map((f, i) => (
+          <p key={i} style={{ fontSize: 12.5, color: "#4a2535", margin: "2px 0", lineHeight: 1.5 }}>· {f}</p>
+        ))}
+      </div>
+      <p style={{ fontSize: 12, color: accent, margin: 0, fontWeight: 600 }}>⏱ {cuando}</p>
+    </div>
+  );
+}
+
+function PlatCard({ emoji, name, role, desc, acciones, frecuencia, color, accent }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ border: `1px solid ${open ? accent + "50" : "#f3d0e0"}`, borderRadius: 12, marginBottom: "0.7rem", overflow: "hidden" }}>
+      <div onClick={() => setOpen(!open)} style={{ display: "flex", gap: "0.75rem", alignItems: "center", padding: "0.85rem 1rem", background: open ? color : "white", cursor: "pointer" }}>
+        <span style={{ fontSize: 20, flexShrink: 0 }}>{emoji}</span>
+        <div style={{ flex: 1 }}>
+          <p style={{ fontSize: 14, fontWeight: 700, color: "#2d1a22", margin: 0 }}>{name}</p>
+          <p style={{ fontSize: 12, color: accent, margin: 0, fontWeight: 600 }}>{role}</p>
+        </div>
+        <span style={{ fontSize: 11, color: "#b89fa8" }}>{open ? "▲" : "▼"}</span>
+      </div>
+      {open && (
+        <div style={{ padding: "0 1rem 1rem 1rem", background: color + "40" }}>
+          <p style={{ fontSize: 13, color: "#4a2535", lineHeight: 1.65, margin: "0.75rem 0 0.65rem 0" }}>{desc}</p>
+          <p style={{ fontSize: 11, fontWeight: 700, color: accent, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 6px 0" }}>Qué publicar aquí</p>
+          {acciones.map((a, i) => (
+            <div key={i} style={{ display: "flex", gap: 6, marginBottom: 4 }}>
+              <span style={{ color: accent, flexShrink: 0 }}>◦</span>
+              <p style={{ fontSize: 13, color: "#4a2535", margin: 0, lineHeight: 1.5 }}>{a}</p>
+            </div>
+          ))}
+          <div style={{ marginTop: "0.75rem", background: "white", border: `1px solid ${accent}30`, borderRadius: 8, padding: "5px 10px", display: "inline-block" }}>
+            <p style={{ fontSize: 12, color: accent, fontWeight: 600, margin: 0 }}>⏱ {frecuencia}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DinamicaCard({ dia, titulo, descripcion, color, accent }) {
+  return (
+    <div style={{ background: color, border: `1px solid ${accent}30`, borderRadius: 12, padding: "0.85rem 1rem", marginBottom: "0.75rem" }}>
+      <p style={{ fontSize: 11, fontWeight: 700, color: accent, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 4px 0" }}>{dia}</p>
+      <p style={{ fontSize: 14, fontWeight: 700, color: "#2d1a22", margin: "0 0 8px 0" }}>{titulo}</p>
+      <p style={{ fontSize: 13, color: "#4a2535", lineHeight: 1.7, margin: 0, whiteSpace: "pre-line" }}>{descripcion}</p>
+    </div>
+  );
+}
+
+function DayRow({ dia, emoji, foco, acciones, isLast }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ borderBottom: isLast ? "none" : "1px solid #f3d0e0" }}>
+      <div onClick={() => setOpen(!open)} style={{ display: "flex", gap: "0.75rem", alignItems: "center", padding: "0.75rem 1rem", cursor: "pointer", background: open ? "#fff8fb" : "white" }}>
+        <span style={{ fontSize: 18, flexShrink: 0 }}>{emoji}</span>
+        <div style={{ flex: 1 }}>
+          <p style={{ fontSize: 14, fontWeight: 700, color: "#2d1a22", margin: 0 }}>{dia}</p>
+          <p style={{ fontSize: 12, color: "#b76e8a", margin: 0, fontWeight: 600 }}>{foco}</p>
+        </div>
+        <span style={{ fontSize: 11, color: "#b89fa8" }}>{open ? "▲" : "▼"}</span>
+      </div>
+      {open && (
+        <div style={{ padding: "0 1rem 0.85rem 3.25rem", background: "#fff8fb" }}>
+          {acciones.map((a, i) => (
+            <div key={i} style={{ display: "flex", gap: 6, marginBottom: 4 }}>
+              <span style={{ color: "#f9a8d4", flexShrink: 0, marginTop: 2 }}>◦</span>
+              <p style={{ fontSize: 13, color: "#4a2535", margin: 0, lineHeight: 1.55 }}>{a}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Pillar({ emoji, name, color, accent, tag, ideas }) {
+  return (
+    <div style={{ marginBottom: "1.25rem" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: "0.6rem" }}>
+        <span style={{ fontSize: 18 }}>{emoji}</span>
+        <p style={{ fontSize: 11, fontWeight: 700, color: accent, background: color, borderRadius: 20, padding: "2px 9px", margin: 0 }}>{tag}</p>
+        <p style={{ fontSize: 15, fontWeight: 700, color: "#2d1a22", margin: 0 }}>{name}</p>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+        {ideas.map((idea, i) => (
+          <div key={i} style={{ background: idea.tag ? color : "white", border: `1px solid ${idea.tag ? accent + "40" : "#f3d0e0"}`, borderRadius: 8, padding: "0.55rem 0.8rem" }}>
+            {idea.tag && <p style={{ fontSize: 10, fontWeight: 700, color: accent, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 3px 0" }}>{idea.tag}</p>}
+            <p style={{ fontSize: 13, color: "#4a2535", margin: 0, lineHeight: 1.55 }}>{idea.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<EcosStrategyFinal />);
+  </script>
+</body>
+</html>
